@@ -13,7 +13,7 @@ This project is a starter Natural Language Processing pipeline for a travel reco
 ## Setup instructions
 ### 1. Clone the repository
 ```bash
-git clone YOUR_REPOSITORY_LINK
+git clone https://github.com/MeganKaramagi/travel-nlp-project.git
 ```
 
 ### 2. Move into the project folder
