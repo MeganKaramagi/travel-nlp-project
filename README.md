@@ -1,59 +1,165 @@
+# DORA: AI Travel Planning Assistant
 
-# Travel NLP Project
+## Project Overview
+DORA is an AI-powered travel planning application that converts natural language user input into destination recommendations and structured itineraries.
 
-## Project overview
-This project is a starter Natural Language Processing pipeline for a travel recommendation system. A user provides travel preference text, the program processes the text using NLP, and the system returns destination recommendations.
+Users describe their ideal trip in plain text, and the system:
+- interprets preferences using Natural Language Processing (NLP)
+- ranks suitable destinations
+- retrieves real-world locations using the Google Places API
+- generates day-by-day itineraries with estimated activity costs
 
-## Project files
-- `main.py` runs the project
-- `data.csv` contains sample travel preference text
-- `requirements.txt` lists the required Python libraries
-- `travel_nlp_results.csv` is created after the script runs
+The project moves beyond a static dataset and uses live data to create a more realistic and scalable travel planning experience.
 
-## Setup instructions
-### 1. Clone the repository
-```bash
-git clone https://github.com/MeganKaramagi/travel-nlp-project.git
+---
+
+## Features
+- Natural language trip input  
+- Destination recommendation system  
+- Dynamic query generation  
+- Real-time location data via Google Places API  
+- Day-by-day itinerary generation  
+- Activity-level cost estimation  
+- Streamlit web interface  
+- Downloadable itineraries (TXT and DOCX)  
+
+---
+
+## Project Structure
+```
+travel-nlp-project/
+│
+├── app.py
+├── main.py
+├── data.csv
+├── travel_nlp_results.csv
+├── requirements.txt
+├── README.md
+│
+├── src/
+│   ├── places_api.py
+│   ├── query_builder.py
+│   ├── recommender.py
+│   ├── itinerary.py
+│
+├── .env
 ```
 
-### 2. Move into the project folder
+---
+
+## Setup Instructions
+
+### 1. Clone the Repository
 ```bash
+git clone https://github.com/MeganKaramagi/travel-nlp-project.git
 cd travel-nlp-project
 ```
 
-### 3. Create and activate a virtual environment
+### 2. Create and Activate Virtual Environment
 
+#### Mac / Linux
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
+#### Windows
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
 
-
-### 4. Install the required libraries
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Download the spaCy English model
+### 4. Download spaCy Model
 ```bash
 python -m spacy download en_core_web_sm
 ```
 
-### 6. Run the project
-```bash
-python main.py
+### 5. Set Up Google Places API Key
+
+Create a `.env` file in the root directory:
+
+```
+GOOGLE_API_KEY=your_api_key_here
 ```
 
-## Expected output
-The script reads the text in `data.csv`, performs tokenization, lemmatization, POS tagging, and named entity recognition, then prints destination recommendations and saves the results into `travel_nlp_results.csv`.
+Ensure `.env` is included in `.gitignore`.
 
-## Milestone 1 deliverable
-This milestone demonstrates a working NLP pipeline that:
-- reads travel preference text
-- extracts basic language features
-- applies simple recommendation logic
-- saves a reproducible output file
+### 6. Run the Application
+```bash
+streamlit run app.py
+```
 
-## Future work
-A future version of this project can use scraped travel platform data, similarity matching, clustering, and trip cost estimation.
+---
+
+## Example Usage
+
+**User Input**
+```
+I want rooftop beaches and nightlife
+```
+
+**System Output**
+- Ranked destinations (e.g. Dubai, Phuket, Tulum)  
+- Structured itinerary  
+  - Morning, afternoon, and evening activities  
+  - Real locations with ratings and reviews  
+  - Estimated cost per activity  
+
+---
+
+## Data Description
+
+### Initial Approach
+- Small manually created dataset (`data.csv`)  
+- Used to test NLP processing and recommendation logic  
+
+### Current Approach
+- Real-time data from Google Places API  
+- Includes:
+  - place names  
+  - ratings  
+  - review counts  
+  - formatted addresses  
+
+This transition improves scalability and reduces bias from hardcoded data.
+
+---
+
+## Limitations
+- API request limits may restrict available locations  
+- Cost estimates are heuristic and not real pricing  
+- No flight or hotel integration  
+- Recommendations depend on input quality  
+
+---
+
+## Expected Applications
+- Travel platforms aiming to improve booking conversion rates  
+- Personalized trip planning tools  
+- Tourism recommendation systems  
+- Travel agency customer experience tools  
+- AI-powered assistant integrations  
+
+---
+
+## Reproducibility
+```bash
+git clone https://github.com/MeganKaramagi/travel-nlp-project.git
+cd travel-nlp-project
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+streamlit run app.py
+```
+
+---
+
+## Author
+Megan Karamagi  
+MSBA Program — University of the Pacific  
