@@ -109,6 +109,34 @@ st.markdown(
     [data-testid="stWidgetLabel"] p {
         color: #2E2A22 !important;
     }
+
+    /* DROPDOWN TEXT WHITE */
+    div[data-baseweb="select"] * {
+        color: white !important;
+    }
+
+    div[data-baseweb="popover"] * {
+        color: white !important;
+    }
+
+    /* DOWNLOAD BUTTON TEXT WHITE */
+    .stDownloadButton button {
+        color: white !important;
+    }
+
+    .stDownloadButton button * {
+        color: white !important;
+    }
+
+    /* GOOGLE MAPS BUTTON TEXT WHITE */
+    .stLinkButton a {
+        color: white !important;
+    }
+
+    .stLinkButton a * {
+        color: white !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True
